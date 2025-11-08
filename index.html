@@ -1,0 +1,103 @@
+<!DOCTYPE html> 
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>My Shop — Shopping Cart</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+
+<body>
+
+  <header>
+    <h1>My Shop</h1>
+    <div class="cart-icon" title="View Cart">
+      <span style="font-size:20px">🛒</span>
+      <span id="cart-count">0</span>
+    </div>
+  </header>
+
+  <main>
+    <!-- Products Section -->
+    <section class="products" id="product-list"></section>
+
+    <!-- Cart Section -->
+    <aside class="cart">
+      
+      <!-- Cart Title + Close Button -->
+      <div class="cart-title">
+        <h2>Your Cart</h2>
+        <span id="close-cart" class="close-icon">×</span>
+      </div>
+
+      <!-- Items Count -->
+      <p id="item-count-text" class="muted item-count-text">0 items</p>
+
+      <!-- ✅ Thin Separator Line (Part 3 added here) -->
+      <div class="cart-separator"></div>
+
+      <!-- Cart Items -->
+      <div id="cart-items"></div>
+
+      <!-- Cart Summary -->
+      <div class="cart-summary">
+        <p class="muted">
+          <span>Subtotal</span>
+          <span>$<span id="subtotal">0.00</span></span>
+        </p>
+
+        <p class="muted">
+          <span>Shipping</span>
+          <span>$<span id="shipping">5.00</span></span>
+        </p>
+
+        <p style="font-size:18px">
+          <strong>Total</strong>
+          <strong>$<span id="total">0.00</span></strong>
+        </p>
+
+        <button id="checkout-btn" disabled>Checkout</button>
+      </div>
+
+    </aside>
+  </main>
+  <div class="modal-backdrop" id="modal">
+    <div class="modal" role="dialog" aria-modal="true" aria-labelledby="pay-title">
+      <h3 id="pay-title">Choose Payment Method</h3>
+
+      <div class="pay-options" id="pay-options">
+        <label class="pay-option"><input type="radio" name="pm" value="card" /> Credit / Debit Card</label>
+        <label class="pay-option"><input type="radio" name="pm" value="upi" /> UPI</label>
+        <label class="pay-option"><input type="radio" name="pm" value="cod" /> Cash on Delivery</label>
+      </div>
+
+      <div class="pay-form" id="form-card">
+        <input type="text" id="card-name" placeholder="Name on card" />
+        <input type="text" id="card-number" placeholder="Card number" maxlength="19" />
+        <div style="display:flex;gap:8px">
+          <input type="text" id="card-exp" placeholder="MM/YY" maxlength="5" />
+          <input type="text" id="card-cvv" placeholder="CVV" maxlength="3" />
+        </div>
+      </div>
+
+      <div class="pay-form" id="form-upi">
+        <input type="text" id="upi-id" placeholder="yourname@bank" />
+      </div>
+
+      <div class="pay-form" id="form-cod">
+        <p class="muted">You will pay in cash when the order arrives.</p>
+      </div>
+
+      <div class="pay-actions">
+        <button class="btn secondary" id="close-modal">Cancel</button>
+        <button class="btn primary" id="pay-now">Pay</button>
+      </div>
+
+      <div class="notice" id="success-notice">
+        ✅ Payment Successful! Your order has been placed.
+      </div>
+    </div>
+  </div>
+  <script src="script.js"></script>
+</body>
+</html>
